@@ -25,3 +25,22 @@ body {
 .font-rainy {
   font-family: var(--font-rainyhearts), monospace;
 }
+
+@keyframes moveGrid {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    /* Must match the backgroundSize dimensions below for a seamless loop */
+    background-position: 40px 40px;
+  }
+}
+
+.animate-moving-grid {
+  background-color: #efeee9;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveGrid 3s linear infinite;
+}

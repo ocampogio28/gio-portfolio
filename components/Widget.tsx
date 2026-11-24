@@ -67,26 +67,26 @@ export default function Widget() {
 
   return (
     <div className="absolute top-6 right-6 w-56">
-      <div className="border border-black bg-white p-3 space-y-3">
+      <div className="border border-black bg-white/65 backdrop-blur-xs p-3 space-y-3">
         <div className="text-center">
-          <div className="text-base opacity-40 uppercase tracking-wider mb-0.5">
+          <div className="text-base opacity-50 uppercase tracking-wider mb-0.5">
             SYSTEM_TIME
           </div>
           <div className="text-3xl font-rainy tracking-tight">{time}</div>
         </div>
 
-        <div className="border-t border-dashed border-black opacity-30" />
+        <div className="border-t border-dashed border-black/30" />
         <div className="text-center">
-          <div className="text-base opacity-40 uppercase tracking-wider mb-0.5">
+          <div className="text-base opacity-50 uppercase tracking-wider mb-0.5">
             CALENDAR
           </div>
           <div className="text-lg tracking-wide">{dateStr}</div>
         </div>
 
-        <div className="border-t border-dashed border-black opacity-30" />
+        <div className="border-t border-dashed border-black/30" />
 
         <div className="text-center">
-          <div className="text-base opacity-40 uppercase tracking-wider mb-1">
+          <div className="text-base opacity-50 uppercase tracking-wider mb-1">
             ENV_STATUS
           </div>
           {loading ? (

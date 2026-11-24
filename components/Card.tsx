@@ -1,162 +1,229 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
+
+type Category =
+  | "ALL"
+  | "WEB APP"
+  | "DESKTOP APP"
+  | "WEBSITE"
+  | "WORDPRESS"
+  | "SHOPIFY";
+
+interface ProjectEntry {
+  title: string;
+  description: string;
+  link: string;
+  category: Exclude<Category, "ALL">;
+  fileTag: string;
+}
 
 export default function Card() {
-  const projects = [
+  const [selectedCategory, setSelectedCategory] = useState<Category>("ALL");
+
+  const categories: { id: Category; label: string; folderCode: string }[] = [
+    { id: "ALL", label: "ALL_FILES", folderCode: "C:\\PROJECTS" },
+    { id: "WEB APP", label: "WEB APP", folderCode: "DIR://WEB_APP" },
     {
-      title: "Portfolio Website",
+      id: "DESKTOP APP",
+      label: "DESKTOP APP",
+      folderCode: "DIR://DESKTOP_APP",
+    },
+    { id: "WEBSITE", label: "WEBSITE", folderCode: "DIR://WEBSITE" },
+    { id: "WORDPRESS", label: "WORDPRESS", folderCode: "DIR://WORDPRESS" },
+    { id: "SHOPIFY", label: "SHOPIFY", folderCode: "DIR://SHOPIFY" },
+  ];
+
+  const projects: ProjectEntry[] = [
+    {
+      title: "Financial Tracker",
       description:
-        "My personal Portfolio website showcasing my work and skills. Built with Next.js, Tailwind, Supabase and Vercel.",
-      link: "https://gio-portfolio-rho.vercel.app/",
+        "Personal finance tracker built with Next.js using browser local storage to log expenses and visualize spending habits.",
+      link: "https://finance-tracker-henna-omega.vercel.app/",
+      category: "WEB APP",
+      fileTag: "FINANCE.WEB",
+    },
+    {
+      title: "Clip Board",
+      description:
+        "Personal clipboard manager built with Next.js and local storage to save and organize copied items quickly.",
+      link: "https://clip-board-ten.vercel.app/",
+      category: "WEB APP",
+      fileTag: "CLIPBOARD.WEB",
+    },
+    {
+      title: "Tape Player",
+      description:
+        "Retro-inspired music player powered by YouTube links, built with Next.js and Tailwind with saved local playlists.",
+      link: "https://tape01.vercel.app/",
+      category: "WEB APP",
+      fileTag: "CASSETTE.WEB",
     },
     {
       title: "To Do (Desktop App)",
       description:
-        "A simple task manager for desktop use, created using flutter. download todo.exe to test the application.",
+        "Simple desktop task manager built with Flutter. Grab todo.exe from the release page to test it.",
       link: "https://github.com/ocampogio28/ToDo/releases/tag/DesktopApp",
+      category: "DESKTOP APP",
+      fileTag: "TODO.EXE",
     },
     {
-      title: "Financial Tracker (Web App)",
+      title: "Portfolio Website",
       description:
-        "A Personal financial tracker, created using Next.js data is stored in browser local storage. It allows users to track their expenses and visualize their spending habits over time.",
-      link: "https://finance-tracker-henna-omega.vercel.app/",
+        "Personal developer portfolio showcasing projects and skills, built with Next.js, Tailwind, Supabase, and Vercel.",
+      link: "https://gio-portfolio-rho.vercel.app/",
+      category: "WEBSITE",
+      fileTag: "PORTFOLIO.HTM",
     },
     {
-      title: "Clip board (Web App)",
+      title: "PS2 Showcase",
       description:
-        "A personal clipboard manager, created using Next.js data is stored in browser local storage. It allows users to save and organize their clipboard history for easy access.",
-      link: "https://clip-board-ten.vercel.app/",
-    },
-    {
-      title: "ps2 showcase",
-      description:
-        "Web design project for a ps2 showcase, created using Next.js and Tailwind.",
+        "PlayStation 2-themed UI showcase built with Next.js and Tailwind.",
       link: "https://ps2-showcase.vercel.app/",
+      category: "WEBSITE",
+      fileTag: "PS2_UI.HTM",
     },
     {
-      title: "NA",
-      description: "NA",
-      link: "https://gio-portfolio-rho.vercel.app/",
-    },
-    {
-      title: "NA",
-      description: "NA",
-      link: "https://gio-portfolio-rho.vercel.app/",
+      title: "WordPress Demo Pages",
+      description: "Collection of custom and demo WordPress sites and layouts.",
+      link: "https://mydemopages.wordpress.com/",
+      category: "WORDPRESS",
+      fileTag: "WP_DEMOS.PHP",
     },
   ];
 
-  // Modified grid span definitions to optimize layout space for a listing index view
-  const gridLayouts = [
-    "col-span-6 md:col-span-4",
-    "col-span-6 md:col-span-2",
-    "col-span-6",
-    "col-span-6 md:col-span-3",
-    "col-span-3 md:col-span-3",
-    "col-span-3 md:col-span-2",
-    "col-span-6 md:col-span-4",
+  const sounds = ["/audio/kb1.wav", "/audio/kb2.wav", "/audio/kb3.wav"];
+
+  const playSound = () => {
+    const soundPath = sounds[Math.floor(Math.random() * sounds.length)];
+    const audio = new Audio(soundPath);
+    audio.volume = 0.35;
+    audio.play().catch(() => {});
+  };
+
+  const folderSections: Exclude<Category, "ALL">[] = [
+    "WEB APP",
+    "DESKTOP APP",
+    "WEBSITE",
+    "WORDPRESS",
+    "SHOPIFY",
   ];
+
+  const visibleFolders =
+    selectedCategory === "ALL"
+      ? folderSections
+      : folderSections.filter((cat) => cat === selectedCategory);
 
   return (
-    <section id="projects" className="py-4 bg-[#ffffff] select-none font-rainy">
-      <div className="max-w-5xl mx-auto px-2">
-        {/* Directory Breadcrumb Header */}
-        <div className="border border-black bg-[#efeee9] px-3 py-1.5 mb-6 text-xs font-mono flex items-center justify-between shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-          <span className="font-bold tracking-wide">
-            A:\PROJECTS_INDEX\LIST.TXT
-          </span>
-          <span className="opacity-40 text-[10px] hidden sm:inline">
-            ITEMS: {projects.length}
-          </span>
+    <section
+      id="projects"
+      className="w-full bg-[#faf9f6] text-black select-none font-rainy p-2 sm:p-4"
+    >
+      <div className="max-w-4xl mx-auto space-y-4">
+        {/* Explorer Path & Silly Status Bar */}
+        <div className="border border-black bg-[#efeee9] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="font-bold tracking-wide uppercase">
+              {categories.find((c) => c.id === selectedCategory)?.folderCode}
+            </span>
+          </div>
         </div>
 
-        {/* Project Bento Grid */}
-        <div className="grid grid-cols-6 gap-4 auto-rows-[220px] md:auto-rows-[240px]">
-          {projects.map((project, index) => (
-            <ProjectItem
-              key={project.title}
-              project={project}
-              gridClasses={gridLayouts[index] || "col-span-6"}
-            />
-          ))}
+        {/* Folder Filter Tabs */}
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => {
+            const active = selectedCategory === cat.id;
+            const count =
+              cat.id === "ALL"
+                ? projects.length
+                : projects.filter((p) => p.category === cat.id).length;
+
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => {
+                  playSound();
+                  setSelectedCategory(cat.id);
+                }}
+                className={`px-2.5 py-1 border border-black text-xs uppercase tracking-wider transition-all ${
+                  active
+                    ? "bg-[#cfe4f7] text-black font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -translate-y-0.5"
+                    : "bg-white text-black/80 hover:bg-[#efeee9]"
+                }`}
+              >
+                {cat.label} [{count}]
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Categorized Folder Lists */}
+        <div className="space-y-5">
+          {visibleFolders.map((category) => {
+            const items = projects.filter((p) => p.category === category);
+
+            return (
+              <div
+                key={category}
+                className="border border-black bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+              >
+                {/* Folder Header */}
+                <div className="bg-[#cfe4f7] border-b border-black px-3 py-1.5 flex items-center justify-between text-xs uppercase">
+                  <div className="flex items-center gap-2 font-bold">
+                    <span>{category}</span>
+                  </div>
+                  <span className="opacity-70">{items.length} ITEM(S)</span>
+                </div>
+
+                {/* File List Rows */}
+                {items.length > 0 ? (
+                  <div className="divide-y divide-dashed divide-black/25">
+                    {items.map((project) => (
+                      <div
+                        key={project.title}
+                        onMouseEnter={playSound}
+                        className="px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#efeee9]/80 transition-colors"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-xs bg-[#efeee9] border border-black px-1.5 py-0.2 uppercase">
+                              {project.fileTag}
+                            </span>
+                            <h3 className="text-base sm:text-lg font-bold leading-snug">
+                              {project.title}
+                            </h3>
+                          </div>
+                          <p className="text-xs sm:text-sm text-black/70 leading-snug">
+                            {project.description}
+                          </p>
+                        </div>
+
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={playSound}
+                          className="shrink-0 self-start sm:self-center px-3 py-1 border border-black bg-[#efeee9] hover:bg-black hover:text-white text-xs font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-[1px] active:translate-y-[1px] transition-all"
+                        >
+                          OPEN &gt;
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="px-4 py-5 text-xs text-black/60 flex items-center justify-between bg-[#faf9f6]">
+                    <span>FOLDER IS EMPTY // STOREFRONTS_IN_THE_OVEN.TXT</span>
+                    <span className="border border-dashed border-black/40 px-2 py-0.5">
+                      0 FILES
+                    </span>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
-  );
-}
-
-interface ProjectItemProps {
-  project: {
-    title: string;
-    description: string;
-    image?: string;
-    link?: string;
-  };
-  gridClasses: string;
-}
-
-function ProjectItem({ project, gridClasses }: ProjectItemProps) {
-  const isApp = project.title.toLowerCase().includes("app") || project.link;
-
-  return (
-    <div
-      className={`${gridClasses} border border-black group relative overflow-hidden bg-[#fafafa] flex flex-col p-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all duration-200`}
-    >
-      {/* File/Sub-directory Frame header decal */}
-      <div className="border border-black bg-[#efeee9] px-2 py-0.5 flex justify-between items-center text-[11px] font-mono select-none shrink-0 border-b-0">
-        <span className="truncate opacity-70 font-bold tracking-tight">
-          {isApp ? "⚙️ APP_EXEC" : "📁 SUB_DIR"}
-        </span>
-        <span className="text-[10px] opacity-40">
-          {isApp ? ".EXE" : ".DAT"}
-        </span>
-      </div>
-
-      <div className="border border-black bg-white flex-1 relative flex flex-col justify-between p-4 overflow-hidden">
-        {/* Optional Thumbnail Base Background */}
-        {project.image && (
-          <div className="absolute inset-0 z-0 opacity-10 grayscale contrast-150 pointer-events-none group-hover:opacity-20 transition-opacity">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover"
-            />
-          </div>
-        )}
-
-        <div className="relative z-10 space-y-2">
-          {/* Item File Title */}
-          <h3 className="text-xl font-bold uppercase leading-tight tracking-tight text-black border-b border-dashed border-black/20 pb-1 group-hover:text-blue-700 transition-colors">
-            {project.title}
-          </h3>
-
-          {/* Persistent Retro File Description */}
-          <p className="text-zinc-600 text-xs leading-relaxed line-clamp-3 md:line-clamp-4">
-            {project.description}
-          </p>
-        </div>
-
-        {/* Bottom Status Interface Bar / Link Button */}
-        <div className="relative z-10 pt-2 flex items-center justify-between text-[11px] font-mono shrink-0">
-          <span className="text-zinc-400 text-[10px]">
-            {isApp ? "[LAUNCHABLE]" : "[READ_ONLY]"}
-          </span>
-
-          {project.link ? (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-2 py-0.5 border border-black bg-[#efeee9] hover:bg-black hover:text-white transition-colors text-black font-bold shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] active:shadow-none"
-            >
-              RUN_APP &gt;
-            </a>
-          ) : (
-            <span className="text-zinc-400 italic">SYS_FILE</span>
-          )}
-        </div>
-      </div>
-    </div>
   );
 }
