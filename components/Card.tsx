@@ -90,6 +90,14 @@ export default function Card() {
       category: "WORDPRESS",
       fileTag: "WP_DEMOS.PHP",
     },
+    {
+      title: "Utility Website",
+      description:
+        "Pdf editor, image editor, and other utility tools built with Next.js.",
+      link: "https://my-utils-two.vercel.app/",
+      category: "WEB APP",
+      fileTag: "UTIL.PHP",
+    },
   ];
 
   const sounds = ["/audio/kb1.wav", "/audio/kb2.wav", "/audio/kb3.wav"];
